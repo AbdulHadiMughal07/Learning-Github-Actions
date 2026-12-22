@@ -1,0 +1,38 @@
+name: Sequential jobs
+on: push
+jobs:
+    validate-html-file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+
+            - name: validate html file
+              run: test -f index.html
+
+
+    validate-js-file:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+
+            - name: validate js file
+              run: test -f script.js
+
+
+    validate-code:
+        needs: [validate-html-file, validate-js-file]
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: get-repo-code
+              uses: actions/checkout@v4
+
+            - name: validate js code
+              run:  node --checkout script.js
+
+            - name: validate html code
+              run: npx htmlhint index.html      
