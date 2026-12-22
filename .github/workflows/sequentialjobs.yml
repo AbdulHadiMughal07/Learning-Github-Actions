@@ -32,7 +32,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: validate js code
-              run:  node --checkout script.js
+              run:  node --check script.js
 
             - name: validate html code
               run: npx htmlhint index.html      
